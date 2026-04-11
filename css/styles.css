@@ -13,7 +13,7 @@
 @font-face {
   font-family: "Outfit";
   src: url("../assets/fonts/outfit/Outfit-VariableFont_wght.ttf") format("truetype");
-  font-weight: 100 400 900;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -74,6 +74,9 @@ body {
   background-color: var(--color-stone-100);
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 img {
@@ -95,12 +98,6 @@ table {
 /* =========================================================
    LAYOUT — MOBILE FIRST
    ========================================================= */
-
-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
 
 main {
   width: 100%;
@@ -152,6 +149,20 @@ main {
 }
 
 /* =========================================================
+   LIST ITEM MARKERS
+   ========================================================= */
+
+   .preparation__list li::before,
+   .ingredients-list li::before {
+     content: "•";
+     position: absolute;
+     left: 0.25rem; /* consistent offset */
+     color: var(--color-rose-800); /* color can still be overridden */
+     font-size: 0.875rem;
+     top: 0.15em;
+   }
+
+/* =========================================================
    PREPARATION TIME BOX
    ========================================================= */
 
@@ -184,12 +195,7 @@ main {
 }
 
 .preparation__list li::before {
-  content: "•";
-  position: absolute;
-  left: 0;
   color: var(--color-rose-800);
-  font-size: 0.875rem;
-  top: 0.15em;
 }
 
 .preparation__label {
@@ -236,12 +242,7 @@ hr {
 }
 
 .ingredients-list li::before {
-  content: "•";
-  position: absolute;
-  left: 0.25rem;
   color: var(--color-brown-800);
-  font-size: 0.875rem;
-  top: 0.15em;
 }
 
 /* =========================================================
@@ -299,12 +300,16 @@ hr {
   border-bottom: none;
 }
 
-.nutrition-table td {
+.nutrition-table td,
+.nutrition-table th {
   padding: var(--space-sm) var(--space-xl);
   width: 50%;
 }
 
-.nutrition-table td:first-child {
+/* Row headers: undo browser default bold/center so labels match prior <td> look */
+.nutrition-table th[scope="row"] {
+  font-weight: 400;
+  text-align: start;
   color: var(--color-stone-600);
 }
 
